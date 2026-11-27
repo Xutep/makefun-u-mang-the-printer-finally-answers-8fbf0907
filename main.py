@@ -22,6 +22,9 @@ def main() -> None:
     assert text and not text.isspace()
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text + "\n")
+    # Verify the written file round-trips byte-identical before exiting.
+    with open(os.path.join(output_dir, "entry.txt"), encoding="utf-8") as f:
+        assert f.read() == text + "\n", "entry.txt does not match the line"
 
 
 if __name__ == "__main__":
